@@ -18,8 +18,8 @@ class toast_reset_driver extends uvm_driver #(toast_reset_item);
     vif.rst_n <= 0;
     forever begin
       seq_item_port.get_next_item(req);
+      @(negedge vif.clk);
       vif.rst_n <= req.rst_n;
-      @(posedge vif.clk);
       seq_item_port.item_done();
     end
   endtask
